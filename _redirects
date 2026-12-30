@@ -1,0 +1,5 @@
+# Old bio address, kept working for existing links
+/Dave /bio/dave/ 301
+/dave /bio/dave/ 301
+/Dave/* /bio/dave/:splat 301
+/dave/* /bio/dave/:splat 301
