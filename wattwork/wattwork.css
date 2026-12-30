@@ -100,3 +100,11 @@ footer p { margin-top: 8px; }
   footer { padding: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar { transition: none; } }
+
+.trap { position: absolute; left: -9999px; }
+form[hidden], .sent[hidden] { display: none; }
+.status:empty { display: none; }
+.status { font-weight: 600; }
+.sent { margin-top: 28px; }
+.sent:focus { outline: none; }
+button.btn:disabled { opacity: .6; }

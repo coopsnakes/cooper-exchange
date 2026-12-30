@@ -3,3 +3,6 @@
 /dave /bio/dave/ 301
 /Dave/* /bio/dave/:splat 301
 /dave/* /bio/dave/:splat 301
+
+/WattWork /wattwork/ 301
+/WattWork/ /wattwork/ 301

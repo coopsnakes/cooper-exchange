@@ -6,6 +6,15 @@
   <title>WattWork – step up, pull, go</title>
   <meta name="description" content="WattWork is an Android app for the Concept2 RowErg and SkiErg. An AI coach builds your program, a heart model checks your progress, and an AI DJ makes the playlist.">
   <meta name="theme-color" content="#0b0f11">
+  <link rel="canonical" href="https://cooper.exchange/wattwork/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cooper.exchange/wattwork/">
+  <meta property="og:title" content="WattWork – step up, pull, go">
+  <meta property="og:description" content="An AI coach, a heart model and an AI DJ for your Concept2 RowErg or SkiErg.">
+  <meta property="og:image" content="https://cooper.exchange/wattwork/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -170,14 +179,18 @@
     <div class="in">
       <h2>Get early access</h2>
       <p>WattWork is in development. Leave your details and we’ll be in touch.</p>
-      <form>
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <form action="/api/contact" method="post">
+        <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
         <label>Machine<select name="machine" required><option value="">Choose one</option><option>RowErg</option><option>SkiErg</option><option>Both</option><option>Something else</option></select></label>
-        <label>Anything you’d like to ask? (optional)<textarea name="message"></textarea></label>
+        <label>Anything you’d like to ask? (optional)<textarea name="message" maxlength="3000"></textarea></label>
+        <div class="trap" aria-hidden="true"><label>Leave this blank<input name="leave_blank" tabindex="-1" autocomplete="off"></label></div>
+        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark" data-size="flexible"></div>
         <button class="btn" type="submit">Send</button>
+        <p class="status" role="alert"></p>
         <p class="small">Used only to reply to you about WattWork.</p>
       </form>
+      <div class="sent" tabindex="-1" hidden><h3>Thanks, that’s sent.</h3><p>We’ll reply to the email address you gave.</p></div>
     </div>
   </section>
 
@@ -197,6 +210,29 @@
       document.querySelector(".bar").classList.toggle("away", seen.size > 0);
     });
     document.querySelectorAll(".hero .btn, #join").forEach(function (el) { watch.observe(el); });
+
+    var form = document.querySelector("#join form"), notice = form.querySelector(".status"), send = form.querySelector("button");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      send.disabled = true; send.textContent = "Sending…"; notice.textContent = "";
+      var error = "send";
+      try {
+        var res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+        var out = await res.json();
+        error = out.ok ? "" : out.error;
+      } catch (err) {}
+      if (!error) {
+        var sent = document.querySelector(".sent");
+        form.hidden = true; sent.hidden = false; sent.focus();
+        return;
+      }
+      notice.textContent = error === "check" ? "The spam check didn’t finish. Wait a moment, then press Send again."
+        : error === "invalid" ? "Please check your name, email and machine, then try again."
+        : "Sorry, that didn’t send. Your details are still here, so please try again.";
+      send.disabled = false; send.textContent = "Send";
+      if (window.turnstile) turnstile.reset();
+    });
   </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
