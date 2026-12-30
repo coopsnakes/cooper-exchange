@@ -59,6 +59,7 @@ figcaption { margin: 8px 4px 0; color: var(--muted); font-size: .9rem; }
 .walk h3 { font-size: 1.3rem; }
 .walk h3::before { content: counter(n); display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 10px; border-radius: 50%; background: var(--green); color: #06130d; font-size: 1rem; }
 .walk p { margin: 6px 0 14px; }
+.walk img + img { margin-top: 10px; }
 .walk img { border: 1px solid var(--line); border-radius: 18px; }
 .pull { background: #10201a; }
 .pull h2 { font-size: clamp(3.1rem, 14.5vw, 5.6rem); color: var(--green); }
@@ -106,8 +107,6 @@ footer p { margin-top: 8px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .shots, .then { margin-top: 0; }
   .walk { grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .walk.four { display: block; columns: 2; column-gap: 48px; }
-  .walk.four li { break-inside: avoid; margin-bottom: 48px; }
   .hero { padding-top: 28px; padding-bottom: 60px; }
   .hero .two { display: grid; align-items: center; }
   .bar { display: none; }
